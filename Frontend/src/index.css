@@ -15,7 +15,23 @@
 
 
 html, body {
-  background-color: #442D1C; /* dark brown */
+  /* Matches your Sand theme so "empty" pages don't flash white */
+  background-color: #EDD8B4;
+  color: #442D1C;
+  
+  /* Forces the scrollbar to always exist so the layout doesn't jump */
+  overflow-y: scroll; 
+  margin: 0;
+  
+  /* Typography defaults */
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Serif Font Utility */
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Noto Serif JP', serif;
 }
 
 @keyframes scrollFlow {
@@ -251,4 +267,100 @@ h1, h2, h3, h4, .font-serif {
   font-size: 1.05rem;
   line-height: 1.9;
   color: rgba(68, 45, 28, 0.75);
+}
+@keyframes scrollFlow {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+
+  /* --- 2. PAGE TRANSITION (The "Pro" Slide & Fade) --- */
+  @keyframes pageEnter {
+    0% {
+      opacity: 0;
+      transform: translateY(30px); /* Starts slightly lower */
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);    /* Floats up to position */
+    }
+  }
+
+  .animate-page-enter {
+    /* 1.2s is the "Luxury" speed. Smooth, heavy, deliberate. */
+    animation: pageEnter 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* --- 3. SCROLL INDICATOR (The "Water Drop" Effect) --- */
+  @keyframes scrollFlow {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    50% {
+      transform: translateY(100%);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  .animate-scrollFlow {
+    animation: scrollFlow 2.5s ease-in-out infinite;
+  }
+
+  /* --- 4. LOADER ANIMATION --- */
+  @keyframes loaderFade {
+    0% {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-loaderFade {
+    animation: loaderFade 1.5s ease-out forwards;
+  }
+
+  /* --- 5. TEXTURE OVERLAYS --- */
+  .texture-layer {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    opacity: 0.3;
+    mix-blend-mode: overlay;
+    pointer-events: none; /* Ensures clicks pass through */
+  }
+  
+  /* --- 6. UTILITIES --- */
+  .pointer-events-none {
+    pointer-events: none;
+  }
+}
+
+/* --- 7. RESPONSIVE TYPOGRAPHY --- */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
 }

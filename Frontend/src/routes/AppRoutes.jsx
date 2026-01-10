@@ -1,20 +1,58 @@
-import { Routes, Route } from "react-router-dom";
-import Home from "../pages/Home/Home"; // Adjust paths if your folders differ
+import { Routes, Route, useLocation } from "react-router-dom";
+
+// Import Pages
+import Home from "../pages/Home/Home"; 
 import Products from "../pages/Products/Products";
 import Workshops from "../pages/Workshops/Workshops";
 import Studio from "../pages/Studio/Studio";
 import About from "../pages/About/About";
-import CustomOrders from "../pages/CustomOrders/CustomOrders"; // <--- Add this import
+import CustomOrders from "../pages/CustomOrders/CustomOrders";
+
+// Import the Transition Wrapper
+import PageTransition from "../components/common/PageTransition"; 
 
 export default function AppRoutes() {
+  const location = useLocation();
+
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/shop" element={<Products />} /> {/* Changed '/products' to '/shop' for better URL aesthetics */}
-      <Route path="/workshops" element={<Workshops />} />
-      <Route path="/studio" element={<Studio />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/custom-orders" element={<CustomOrders />} /> {/* <--- Add this route */}
+    <Routes location={location} key={location.pathname}>
+      
+      <Route path="/" element={
+        <PageTransition>
+          <Home />
+        </PageTransition>
+      } />
+      
+      <Route path="/shop" element={
+        <PageTransition>
+          <Products />
+        </PageTransition>
+      } />
+      
+      <Route path="/workshops" element={
+        <PageTransition>
+          <Workshops />
+        </PageTransition>
+      } />
+      
+      <Route path="/studio" element={
+        <PageTransition>
+          <Studio />
+        </PageTransition>
+      } />
+      
+      <Route path="/about" element={
+        <PageTransition>
+          <About />
+        </PageTransition>
+      } />
+
+      <Route path="/custom-orders" element={
+        <PageTransition>
+          <CustomOrders />
+        </PageTransition>
+      } />
+
     </Routes>
   );
 }

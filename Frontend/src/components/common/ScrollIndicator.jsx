@@ -8,7 +8,6 @@ export default function ScrollIndicator() {
   const isHome = location.pathname === "/";
 
   useEffect(() => {
-    // Hide immediately if not on home page
     if (!isHome) {
       setVisible(false);
       return;
@@ -18,7 +17,7 @@ export default function ScrollIndicator() {
       { id: "hero", dark: false },
       { id: "products", dark: true },
       { id: "story", dark: false },
-      { id: "workshops", dark: true, hide: true }, // Hide at the bottom
+      { id: "workshops", dark: true, hide: true }, 
     ];
 
     const observer = new IntersectionObserver(
@@ -27,9 +26,7 @@ export default function ScrollIndicator() {
           if (entry.isIntersecting) {
             const match = sections.find(s => s.id === entry.target.id);
             if (!match) return;
-
             setDark(match.dark);
-            // If the section says hide, hide it. Otherwise show it.
             setVisible(!match.hide);
           }
         });
@@ -43,15 +40,14 @@ export default function ScrollIndicator() {
     });
 
     return () => observer.disconnect();
-  }, [isHome, location]); // Re-run if location changes
+  }, [isHome, location]);
 
-  // Fade out transition
   return (
     <div
       className={`
         fixed bottom-10 left-1/2 -translate-x-1/2 z-40
         flex flex-col items-center pointer-events-none
-        transition-opacity duration-500 ease-out
+        transition-opacity duration-700 ease-out
         ${visible ? "opacity-100" : "opacity-0"}
         ${dark ? "text-[#442D1C]" : "text-[#EDD8B4]"}
       `}
@@ -66,9 +62,11 @@ export default function ScrollIndicator() {
           ${dark ? "bg-[#442D1C]/20" : "bg-[#EDD8B4]/20"}
         `}
       >
+        {/* CHANGED: 2s -> 3.5s for a much slower flow */}
         <div
           className={`
-            absolute top-0 left-0 w-full h-1/2 animate-[scrollFlow_2s_ease-in-out_infinite]
+            absolute top-0 left-0 w-full h-1/2 
+            animate-[scrollFlow_3.5s_ease-in-out_infinite]
             ${dark ? "bg-[#442D1C]" : "bg-[#EDD8B4]"}
           `}
         />
