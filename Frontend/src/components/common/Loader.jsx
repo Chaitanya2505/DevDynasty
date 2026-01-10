@@ -9,16 +9,19 @@ const verses = [
 ];
 
 export default function Loader({ onFinish }) {
-  const [verse] = useState(
-    verses[Math.floor(Math.random() * verses.length)]
-  );
-  const [fadeOut, setFadeOut] = useState(false);
+  const [verse] = useState(verses[Math.floor(Math.random() * verses.length)]);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    // 1. Show text for 2.5s
     const timer = setTimeout(() => {
-      setFadeOut(true); // start fade
-      onFinish();       // app starts fading in underneath
-    }, 2600);
+      setIsVisible(false); // Trigger fade out
+      
+      // 2. Actually unmount/hide after fade finishes (500ms transition)
+      setTimeout(() => {
+        onFinish();
+      }, 700); 
+    }, 2500);
 
     return () => clearTimeout(timer);
   }, [onFinish]);
@@ -28,20 +31,31 @@ export default function Loader({ onFinish }) {
       className={`
         fixed inset-0 z-[9999]
         flex items-center justify-center
-        transition-opacity duration-700
-        ${fadeOut ? "opacity-0" : "opacity-100"}
+        bg-[#442D1C] 
+        transition-all duration-[800ms] ease-in-out
+        ${isVisible ? "opacity-100" : "opacity-0 pointer-events-none"}
       `}
-      style={{
-        background:
-          "linear-gradient(135deg, #442D1C, #8E5022, #EDD8B4)",
-      }}
     >
-      <div className="text-center px-10 max-w-xl">
-        <p className="text-[#EDD8B4] text-lg leading-relaxed opacity-0 animate-loaderFade">
+      <div className="text-center px-8 max-w-xl">
+        <p className={`
+           text-[#EDD8B4] text-lg md:text-xl font-serif italic leading-relaxed
+           transition-all duration-1000 transform
+           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+        `}>
           “{verse}”
         </p>
 
-        <p className="mt-6 text-xs tracking-[0.35em] text-[#EDD8B4]/70 uppercase opacity-0 animate-loaderFade delay-500">
+        <div className={`
+           mt-6 h-[1px] w-10 bg-[#EDD8B4]/30 mx-auto
+           transition-all duration-1000 delay-300
+           ${isVisible ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"}
+        `}/>
+
+        <p className={`
+           mt-4 text-[10px] tracking-[0.4em] text-[#EDD8B4]/60 uppercase
+           transition-all duration-1000 delay-500
+           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}
+        `}>
           Matsuo Bashō
         </p>
       </div>
